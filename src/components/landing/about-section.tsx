@@ -1,9 +1,7 @@
 import type { FC, ReactNode } from 'react'
 
-import { cn } from '@/lib/utils'
 import SectionHeading from '@/components/landing/section-heading'
 import Tag from '@/components/landing/tag'
-import { ACCENT_BG } from '@/constants/accents'
 import { aboutParagraphs, disciplines } from '@/constants/profile'
 
 const AboutSection: FC = (): ReactNode => {

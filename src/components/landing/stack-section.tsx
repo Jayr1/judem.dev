@@ -1,10 +1,8 @@
 import type { FC, ReactNode } from 'react'
 
-import { cn } from '@/lib/utils'
 import SectionHeading from '@/components/landing/section-heading'
 import Panel from '@/components/landing/panel'
 import Tag from '@/components/landing/tag'
-import { ACCENT_HOVER_BG } from '@/constants/accents'
 import { stackGroups } from '@/constants/profile'
 
 const StackSection: FC = (): ReactNode => {

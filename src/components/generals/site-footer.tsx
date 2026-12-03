@@ -1,4 +1,5 @@
 import type { FC, ReactNode } from 'react'
+import Link from 'next/link'
 
 import { ArrowUp } from 'lucide-react'
 import { profile } from '@/constants/profile'
@@ -27,13 +28,13 @@ const SiteFooter: FC = (): ReactNode => {
           </p>
         </div>
 
-        <a
+        <Link
           href="/#hero"
           className="inline-flex h-11 items-center gap-2 self-start rounded-full border border-white/20 bg-black/50 px-5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-white/50 hover:bg-black/70 sm:self-auto"
         >
           Back to top
           <ArrowUp className="size-4" aria-hidden="true" />
-        </a>
+        </Link>
       </div>
     </footer>
   )

@@ -3,7 +3,6 @@ import type { LucideIcon } from 'lucide-react'
 import type { AccentColor } from '@/types'
 
 import { cn } from '@/lib/utils'
-import { ACCENT_BG } from '@/constants/accents'
 
 interface PanelProps {
   title: string
@@ -17,7 +16,6 @@ interface PanelProps {
 const Panel: FC<PanelProps> = ({
   title,
   icon: Icon,
-  accent = 'lime',
   meta,
   className,
   children,

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useRef, useState, type CSSProperties, type FC, type ReactNode } from 'react'
+import React, { useEffect, useRef, useState, type CSSProperties, type FC } from 'react'
 
 const EMAIL = 'judemulisya@gmail.com'
 const CV_URL = '/jude-mulisya-cv.pdf'
