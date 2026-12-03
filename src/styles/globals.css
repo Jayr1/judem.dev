@@ -2,20 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Drop Tanker.woff2 into public/fonts/ (export from Framer) for display type. */
+@font-face {
+  font-family: 'Tanker';
+  src: url('/fonts/Tanker-Regular.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #030303;
+    --foreground: #ffffff;
+    --muted: #141414;
+    --muted-foreground: rgb(255 255 255 / 0.55);
+    --font-tanker: 'Tanker', var(--font-geist-sans);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-[#030303] font-sans text-white antialiased;
+  }
+
+  ::selection {
+    @apply bg-lime text-[#030303];
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .v2-container {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  }
+
+  .v2-hero-chrome {
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 20%, rgb(255 255 255 / 0.14), transparent 55%),
+      radial-gradient(ellipse 70% 50% at 80% 60%, rgb(212 245 138 / 0.12), transparent 50%),
+      linear-gradient(145deg, #0a0a0a 0%, #141414 45%, #0a0a0a 100%);
+  }
 }
