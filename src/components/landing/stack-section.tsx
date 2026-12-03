@@ -6,8 +6,6 @@ import Tag from '@/components/landing/tag'
 import { stackGroups } from '@/constants/profile'
 
 const StackSection: FC = (): ReactNode => {
-    const total = stackGroups.reduce((sum, group) => sum + group.items.length, 0)
-
     return (
         <section id='stack' aria-labelledby='stack-title' className='border-b border-white/10 bg-[#030303] py-20 text-white sm:py-28'>
             <div className='mx-auto max-w-7xl px-5 sm:px-8'>
@@ -20,16 +18,6 @@ const StackSection: FC = (): ReactNode => {
                         tone='dark'
                         description="The tools behind the work, across engineering, design, 3D and AI."
                     />
-
-                    <p className='reveal flex items-end gap-3 lg:shrink-0'>
-                        <span className='font-heading text-7xl font-bold leading-[0.8] tracking-[-0.04em] text-white sm:text-8xl'>
-                            {total}
-                        </span>
-
-                        <span className='max-w-[9rem] pb-1 font-mono text-xs font-bold uppercase leading-snug tracking-[0.14em] text-white/60'>
-                            Tools &amp; skills across the stack
-                        </span>
-                    </p>
                 </div>
 
                 <div className='mt-14 grid items-start gap-6 lg:mt-16 lg:grid-cols-3'>

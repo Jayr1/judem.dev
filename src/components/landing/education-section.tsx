@@ -34,9 +34,9 @@ const CERTIFICATIONS = [
 
 const LANGUAGES = [
   { language: 'English', level: 'Native', score: 4 },
-  { language: 'Swahili', level: 'Native', score: 4 },
   { language: 'Dutch', level: 'Working proficiency', score: 3 },
   { language: 'French', level: 'Intermediate', score: 2 },
+  { language: 'Italian', level: 'Elementary', score: 1 },
 ] as const
 
 const mono: CSSProperties = {

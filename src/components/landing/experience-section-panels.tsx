@@ -1,4 +1,5 @@
 'use client'
+/* eslint-disable @next/next/no-img-element */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 
@@ -13,9 +14,21 @@ export type Experience = {
   tags: string[]
   videoSrc?: string
   videoPosition?: string
+  videoFit?: 'cover' | 'contain'
   mediaCaption?: string
   highlights: [string, string][]
   images: string[]
+  stepMedia?: Record<
+    number,
+    | {
+        type: 'slideshow'
+        slides: string[]
+      }
+    | {
+        type: 'image'
+        imageSrc: string
+      }
+  >
 }
 
 export const EXPERIENCES: Experience[] = [
@@ -40,6 +53,29 @@ export const EXPERIENCES: Experience[] = [
     videoSrc: '/media/clariflow-landing-scroll.mp4',
     videoPosition: 'top center',
     mediaCaption: 'Landing page scroll-through — Clariflow marketing site',
+    stepMedia: {
+      1: {
+        type: 'slideshow',
+        slides: [
+          '/projects/clariflow/slide-1.jpg',
+          '/projects/clariflow/slide-2.png',
+          '/projects/clariflow/slide-3.png',
+          '/projects/clariflow/slide-4.png',
+        ],
+      },
+      2: {
+        type: 'slideshow',
+        slides: [
+          '/projects/clariflow/mobile-slide-1.jpg',
+          '/projects/clariflow/mobile-slide-2.jpg',
+          '/projects/clariflow/mobile-slide-3.jpg',
+        ],
+      },
+      4: {
+        type: 'image',
+        imageSrc: '/projects/clariflow/growth-operations-pipeline.jpg',
+      },
+    },
     images: [
       'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
       'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=80',
@@ -87,7 +123,8 @@ export const EXPERIENCES: Experience[] = [
       'Market Research',
     ],
     videoSrc: '/media/catabatics-site-scroll.mp4',
-    videoPosition: 'top center',
+    videoPosition: 'center',
+    videoFit: 'contain',
     mediaCaption: 'Site scroll-through — Catabatics marketing site (Framer)',
     images: [
       'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1200&q=80',
@@ -193,7 +230,7 @@ const CARD_CSS = `
 
 .exp-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
   width: 100%;
   min-height: min(62vh, 33rem);
 }
@@ -474,6 +511,72 @@ const CARD_CSS = `
 }
 `
 
+function AutoSlideshow({
+  slides,
+  accent,
+}: {
+  slides: string[]
+  accent?: string
+}) {
+  const [current, setCurrent] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+
+  useEffect(() => {
+    if (slides.length <= 1 || isPaused) return
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % slides.length)
+    }, 1800)
+    return () => clearInterval(timer)
+  }, [slides.length, isPaused])
+
+  return (
+    <div
+      className="absolute inset-0 w-full h-full overflow-hidden bg-[#070707] flex items-center justify-center select-none"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_0%,transparent_70%)] pointer-events-none" />
+
+      {slides.map((src, i) => {
+        const isActive = i === current
+        return (
+          <img
+            key={src}
+            src={src}
+            alt="Clariflow UI mockup screen"
+            loading="eager"
+            className="absolute inset-0 w-full h-full object-contain p-2 sm:p-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{
+              opacity: isActive ? 1 : 0,
+              transform: isActive ? 'scale(1)' : 'scale(1.025)',
+              pointerEvents: isActive ? 'auto' : 'none',
+            }}
+          />
+        )
+      })}
+
+      {slides.length > 1 && (
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10">
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setCurrent(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              className="h-1.5 rounded-full transition-all duration-300"
+              style={{
+                width: i === current ? '1.25rem' : '0.375rem',
+                backgroundColor:
+                  i === current ? (accent || '#ffffff') : 'rgba(255,255,255,0.3)',
+              }}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 function ExperienceCardTrack({
   exp,
   index,
@@ -666,16 +769,36 @@ function ExperienceCardTrack({
 
             {/* Right media stage */}
             <aside className="exp-right">
-              {exp.videoSrc ? (
+              {exp.stepMedia?.[activeStep]?.type === 'slideshow' &&
+              exp.stepMedia[activeStep].slides?.length ? (
+                <AutoSlideshow
+                  key={`${exp.company}-slideshow-${activeStep}`}
+                  slides={exp.stepMedia[activeStep].slides}
+                  accent={exp.accent}
+                />
+              ) : exp.stepMedia?.[activeStep]?.type === 'image' &&
+                exp.stepMedia[activeStep].imageSrc ? (
+                <div
+                  key={`${exp.company}-img-${activeStep}`}
+                  className="absolute inset-0 w-full h-full overflow-hidden bg-[#070707] flex items-center justify-center p-2 sm:p-4 select-none"
+                >
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_0%,transparent_70%)] pointer-events-none" />
+                  <img
+                    src={exp.stepMedia[activeStep].imageSrc}
+                    alt="Growth Operations Editorial Pipeline"
+                    loading="eager"
+                    className="w-full h-full object-contain rounded-lg border border-white/10 shadow-2xl transition-all duration-500"
+                  />
+                </div>
+              ) : exp.videoSrc ? (
                 <video
                   key={exp.videoSrc}
                   className="exp-video"
                   src={exp.videoSrc}
-                  style={
-                    exp.videoPosition
-                      ? { objectPosition: exp.videoPosition }
-                      : undefined
-                  }
+                  style={{
+                    objectFit: exp.videoFit || 'cover',
+                    objectPosition: exp.videoPosition || 'top center',
+                  }}
                   autoPlay
                   loop
                   muted
