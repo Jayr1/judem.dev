@@ -7,6 +7,7 @@ import AboutSection from '@/components/landing/about-section'
 import ExperienceSection from '@/components/landing/experience-section'
 import StackSection from '@/components/landing/stack-section'
 import EducationSection from '@/components/landing/education-section'
+import MoreProjectsSection from '@/components/landing/more-projects-section'
 import ContactSection from '@/components/landing/contact-section'
 
 const Home: FC = (): ReactNode => {
@@ -26,8 +27,10 @@ const Home: FC = (): ReactNode => {
         <EducationSection />
       </div>
 
+      <MoreProjectsSection />
+
       <div className="bg-[#030303]">
-        <ContactSection />
+        <ContactSection sectionIndex="06" />
       </div>
     </Layout>
   )
