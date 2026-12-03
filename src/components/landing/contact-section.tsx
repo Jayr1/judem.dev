@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState, type CSSProperties, type FC } from 'react'
 
 const EMAIL = 'judemulisya@gmail.com'
-const CV_URL = '/jude-mulisya-cv.pdf'
+const CV_URL = '/cv'
 const LINKEDIN_HREF = 'https://www.linkedin.com/in/jdmul/'
 const LINKEDIN_LABEL = 'linkedin.com/in/jdmul'
 

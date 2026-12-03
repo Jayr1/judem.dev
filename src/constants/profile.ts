@@ -30,7 +30,7 @@ export const profile: Profile = {
         label: "linkedin.com/in/jdmul",
         href: "https://www.linkedin.com/in/jdmul/"
     },
-    cvUrl: "https://jude-mulisya.cdn.modulify.website/documents/jude-mulisya-cv.pdf"
+    cvUrl: "/cv"
 }
 
 export const aboutParagraphs: string[] = [

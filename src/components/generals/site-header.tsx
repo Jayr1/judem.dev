@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { label: 'Education', href: '/#education' },
   { label: 'Projects', href: '/#projects' },
   { label: 'Contact', href: '/#contact' },
+  { label: 'CV', href: '/cv', external: true },
 ]
 
 export default function SiteHeader() {
@@ -33,6 +34,8 @@ export default function SiteHeader() {
             <Link
               key={link.label}
               href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
               className="text-sm font-semibold text-white/70 transition-colors hover:text-white"
             >
               {link.label}
@@ -69,6 +72,8 @@ export default function SiteHeader() {
               <Link
                 key={link.label}
                 href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
                 onClick={() => setMobileOpen(false)}
                 className="text-base font-semibold text-white/70 hover:text-white"
               >
